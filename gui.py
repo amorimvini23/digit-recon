@@ -8,30 +8,30 @@ class DigitRecognizerGUI:
 
     def __init__(self):
 
-        # -----------------------------
-        # Configuração da janela
-        # -----------------------------
+        # Janela principal
+
         self.root = ctk.CTk()
-        self.root.title("Reconhecimento de Dígitos")
+        self.root.title("Reconhecimento de Dígitos - Vinicius A Santos")
         self.root.geometry("600x620")
-        self.root.resizable(False, False)
+        self.root.resizable(True, True)
         self.predictor = DigitPredictor()
-        # -----------------------------
+
         # Canvas
-        # -----------------------------
         self.canvas_size = 500
-        self.canvas = ctk.CTkCanvas(self.root,
+        self.canvas_frame = ctk.CTkFrame(self.root,
+                                         width=self.canvas_size,
+                                         height=self.canvas_size)
+
+        self.canvas_frame.grid(row=0, column=0)
+
+        self.canvas = ctk.CTkCanvas(self.canvas_frame,
                                     width=self.canvas_size,
                                     height=self.canvas_size,
                                     bg="black",
                                     cursor="cross"
-
         )
 
-        self.canvas.grid(
-            row=0,
-            column=0,
-        )
+        self.canvas.pack()
 
 
         self.image = Image.new(
@@ -44,34 +44,52 @@ class DigitRecognizerGUI:
 
         self.canvas.bind("<B1-Motion>", self.draw)
 
+
         # Botões
 
-        button_frame = ctk.CTkFrame(self.root)
+        button_frame = ctk.CTkFrame(
+            self.root,
+            width=170,
+            height=500
+        )
+
         button_frame.grid(
             row=0,
-            column=1
+            column=1,
+            padx=10
         )
+
+        button_frame.grid_rowconfigure(0, weight=1)
+        button_frame.grid_columnconfigure(0, weight=1)
 
         clear_button = ctk.CTkButton(
             button_frame,
             text="Limpar",
-            width=15,
+            width=100,
             command=self.clear_canvas
         )
 
-        clear_button.pack(pady=10)
+        clear_button.grid(
+            row=0,
+            column=0,
+            pady=10
+        )
 
         predict_button = ctk.CTkButton(
             button_frame,
             text="Reconhecer",
-            width=15,
+            width=100,
             command=self.predict
         )
-        predict_button.pack(pady=10)
 
-        # -----------------------------
+        predict_button.grid(
+            row=1,
+            column=0,
+            pady=10
+        )
+
+
         # Resultado
-        # -----------------------------
 
         self.result_frame = ctk.CTkFrame(self.root)
         self.result_frame.grid(row=1, column=0)
@@ -218,11 +236,6 @@ class DigitRecognizerGUI:
             image = self.preprocessor.preprocess(self.image)
 
             digit, confidence, probabilities = self.predictor.predict(image)
-
-
-            self.classification_label.configure(text="5%")
-
-            print(probabilities)
 
             self.refresh_prob(probabilities)
 

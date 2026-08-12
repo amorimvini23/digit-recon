@@ -7,7 +7,7 @@ class DigitPredictor:
     Classe responsável por carregar o modelo treinado e realizar a inferência.
     """
 
-    def __init__(self, model_path="models/model.keras"):
+    def __init__(self, model_path="models/model_2.keras"):
         """
         Carrega o modelo treinado.
 
