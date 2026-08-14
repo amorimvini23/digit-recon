@@ -1,7 +1,6 @@
 import numpy as np
 from tensorflow.keras.models import load_model
 
-
 class DigitPredictor:
     """
     Classe responsável por carregar o modelo treinado e realizar a inferência.
@@ -9,7 +8,7 @@ class DigitPredictor:
 
     def __init__(self, model_path="models/model_2.keras"):
         """
-        Carrega o modelo treinado.
+        Carrega o modelo treinado no Tensorflow.
 
         Parameters
         ----------
@@ -47,7 +46,7 @@ class DigitPredictor:
                 "Esperado: (1, 28, 28, 1)."
             )
 
-        # Predição
+        # Realiza o reconhecimento
         probabilities = self.model.predict(image, verbose=0)[0]
 
         digit = int(np.argmax(probabilities))

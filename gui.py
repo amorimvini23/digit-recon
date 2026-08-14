@@ -1,5 +1,5 @@
 import customtkinter as ctk
-from PIL import Image, ImageDraw # PIL = Python Imaging Library -> Biblioteca de processamento de imagem
+from PIL import Image, ImageDraw
 from preprocess import ImagePreprocessor
 from predictor import DigitPredictor
 import numpy as np
@@ -241,7 +241,7 @@ class DigitRecognizerGUI:
 
         except ValueError as e:
 
-            self.result_label.configure(text=str(e))
+            print("Erro na Geração da Predição")
 
     def refresh_prob(self, probabilities):
         digits = [1, 2, 3, 4, 5, 6, 7, 8, 9, 0]
