@@ -12,15 +12,17 @@ Aplicação desenvolvida em Python para reconhecimento de dígitos utilizando um
 
 ## Arquitetura do projeto:
 
-````models```` -> Pasta com o modelo da rede neural ``model.keras``utilizada e o arquivo ```createModel.py``` que cria e salva a rede utilizando o tensorflow
+````models```` -> Pasta com o modelo da rede neural ``model.keras``utilizada e o arquivo ```createModel.py``` que cria e salva a rede utilizando o tensorflow.
 
-``main.py`` -> Inicialização da aplicação
+``main.py`` -> Inicialização da aplicação.
 
-``gui.py``-> Interface Gráfica
+``gui.py``-> Interface Gráfica.
 
-``predictor.py``-> Pré-processamento das imagens
+``predictor.py``-> Pré-processamento das imagens.
 
-``preprocess.py``-> Comunicação com o modelo e a realização do reconhecimento
+``preprocess.py``-> Comunicação com o modelo e a realização do reconhecimento.
+
+``digito_usuario.png``-> Imagem em menor resolução do dígito desenhado pelo usuário. 
 
 ## Bibliotecas utilizadas e suas versões
 
@@ -34,7 +36,7 @@ Aplicação desenvolvida em Python para reconhecimento de dígitos utilizando um
 Clone este repositório
 
 ``
-git clone
+git clone https://github.com/amorimvini23/digit-recon
 ``
 
 Vá para a pasta da aplicação
@@ -54,7 +56,9 @@ Ative o ambiente virtual Python
 ``venv/Scripts/activate``
 
 
-Instalação das bibliotecas
+Atualização do pip e instalação das bibliotecas
+
+``python -m pip install --upgrade pip``
 
 ``pip install -r requirements.txt``
 
@@ -76,4 +80,4 @@ MIT License
 
 ## Autor
 
-Vinicius A. Santos - Engenheiro Mecânico
+Vinicius A. Santos - https://www.linkedin.com/feed/
